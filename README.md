@@ -155,13 +155,13 @@ export const api = axios.create({
 
 ## 🚧 Future Enhancements
 
-- Real backend API integration
 - Advanced analytics and reporting
 - Email notifications
 - Product reviews and ratings
 - Inventory management
 - Multi-language support
 - Dark mode theme
+- Push notifications
 
 ## 📄 License
 
