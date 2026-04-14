@@ -1,31 +1,17 @@
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { api } from "../api/axios";
 import type { User, Role } from "../types";
-
-interface AuthContextType {
-  user: User | null;
-  role: Role | null;
-  isAuthenticated: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
-}
-
-export const AuthContext = createContext<AuthContextType>(null!);
+import { AuthContext } from "./auth-context";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(() => {
-    try { return JSON.parse(localStorage.getItem("user") || "null"); } catch { return null; }
+    const token = localStorage.getItem("token");
+    const saved = localStorage.getItem("user");
+    if (!token || !saved) return null;
+    try { return JSON.parse(saved); } catch { return null; }
   });
 
   const role: Role | null = user?.role ?? null;
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    const saved = localStorage.getItem("user");
-    if (token && saved) {
-      try { setUser(JSON.parse(saved)); } catch { /* ignore */ }
-    }
-  }, []);
 
   const login = async (email: string, password: string) => {
     const res = await api.post("/auth/users/login", { email, password });
