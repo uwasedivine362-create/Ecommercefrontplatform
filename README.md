@@ -163,6 +163,12 @@ export const api = axios.create({
 - Dark mode theme
 - Push notifications
 
+## 🛡️ Security
+
+- JWT tokens stored in localStorage
+- Protected routes for Admin and User roles
+- Axios interceptors for automatic token injection
+
 ## 📄 License
 
 This project is created for educational purposes.
