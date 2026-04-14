@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const BASE_URL = "https://e-commas-apis-production.up.railway.app/api";
+
 export const api = axios.create({
-  baseURL: "https://e-commas-apis-production.up.railway.app/api",
+  baseURL: BASE_URL,
 });
 
 api.interceptors.request.use((config) => {
